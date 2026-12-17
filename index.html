@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission graduations — Jeu de mathématiques</title>
+<style>
+:root{--ink:#172e49;--muted:#52647a;--blue:#2459b9;--blue-light:#e9f1ff;--paper:#fff;--bg:#edf3fa;--line:#d6e0ed;--green:#17663b;--green-bg:#e5f7ea;--red:#a12c3c;--red-bg:#fff0f1;--gold:#ffdf80}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #b66b00;outline-offset:3px}button:disabled{cursor:default}main{max-width:1000px;margin:auto;padding:28px 20px 48px}.top{display:flex;align-items:center;gap:14px;margin-bottom:20px}.logo{width:53px;height:53px;display:grid;place-items:center;border-radius:16px;background:var(--blue);color:white;flex:none}.eyebrow{font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:var(--blue);margin:0}h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.12;margin:3px 0 0}h2{font-size:1.25rem;margin:0}p{margin:0}.panel{background:var(--paper);border:1px solid var(--line);border-radius:23px;padding:24px;box-shadow:0 6px 20px #2540600b}.levels-title{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}.small{color:var(--muted);font-size:.87rem}.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.level{background:#f7f9fc;border:1px solid var(--line);border-radius:13px;text-align:left;padding:11px 12px;color:var(--ink);display:flex;gap:9px;align-items:center;min-height:65px}.level:hover{background:var(--blue-light)}.level[aria-pressed=true]{border:2px solid var(--blue);padding:10px 11px;background:var(--blue-light)}.num{display:grid;place-items:center;flex:none;width:29px;height:29px;border-radius:9px;background:#dce7f8;color:#194994;font-weight:800}.level[aria-pressed=true] .num{background:var(--blue);color:#fff}.level strong,.level small{display:block}.level strong{font-size:.95rem;line-height:1.2}.level small{font-size:.77rem;color:var(--muted);margin-top:4px;line-height:1.25}.game{margin-top:17px}.stats{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:750}.score{color:var(--green)}.progress{height:9px;border-radius:12px;background:#e8eef6;overflow:hidden;margin:12px 0 23px}.progress>div{height:100%;background:var(--blue);border-radius:12px;transition:width .25s}.prompt{text-align:center}.prompt p{font-size:1.06rem;font-weight:650}.target{display:inline-block;font-size:clamp(2.4rem,8vw,4rem);font-weight:850;line-height:1.15;letter-spacing:-.03em;color:var(--blue);background:var(--blue-light);padding:5px 25px;border-radius:16px;margin:9px 0}.instruction{color:var(--muted);font-size:.9rem}.axis{--count:11;position:relative;display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));margin:21px 0 4px;isolation:isolate}.axis:before{content:"";position:absolute;top:51px;height:4px;left:calc(50% / var(--count));right:calc(50% / var(--count));background:#314968;border-radius:2px;z-index:-1}.tick{position:relative;border:0;background:none;color:var(--ink);padding:0;min-width:0;height:109px;touch-action:manipulation;border-radius:7px;display:block}.tick:before{content:"";position:absolute;top:42px;height:22px;width:2px;background:#314968;left:50%;transform:translateX(-50%);border-radius:2px}.tick.major:before{height:30px;top:38px;width:3px}.dot{position:absolute;left:50%;top:53px;width:17px;height:17px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid #4774b5;background:white;transition:transform .12s,background .12s}.tick:not(:disabled):hover .dot,.tick:focus-visible .dot{background:#b9d1ff;transform:translate(-50%,-50%) scale(1.25)}.tick.correct .dot{background:#24844c;border-color:#17663b;width:25px;height:25px;color:white}.tick.wrong .dot{background:#bd4251;border-color:#a12c3c;width:25px;height:25px;color:white}.tick.correct .dot:after{content:"✓";font-size:17px;font-weight:900;position:absolute;inset:0;display:grid;place-items:center}.tick.wrong .dot:after{content:"×";font-size:19px;font-weight:900;position:absolute;inset:0;display:grid;place-items:center}.tick-label{position:absolute;top:73px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(.65rem,2.3vw,1.05rem);font-weight:700;font-variant-numeric:tabular-nums}.tick.correct .tick-label,.tick.wrong .tick-label{font-weight:900;top:76px}.tick.correct .tick-label{color:var(--green)}.tick.wrong .tick-label{color:var(--red)}.tick.revealed:not(.major) .tick-label{top:18px}.tick.revealed:not(.major):after{content:"";position:absolute;top:34px;left:50%;height:8px;width:1px;background:currentColor}.feedback{min-height:76px;padding:13px 15px;border-radius:13px;background:#f2f6fb;color:var(--muted);display:flex;flex-direction:column;justify-content:center;gap:3px}.feedback.good{background:var(--green-bg);color:var(--green)}.feedback.bad{background:var(--red-bg);color:var(--red)}.feedback strong{font-size:1.02rem}.feedback p{font-size:.9rem}.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;flex-wrap:wrap}.primary,.secondary{padding:10px 17px;border-radius:11px;font-weight:750;border:1px solid transparent;min-height:44px}.primary{background:var(--blue);color:white}.primary:hover{background:#194795}.primary:disabled{background:#dce4ef;color:#687b94}.secondary{background:white;border-color:var(--line);color:var(--blue)}.secondary:hover{background:var(--blue-light)}.hint{font-size:.9rem;color:var(--muted);margin-top:9px}.hint strong{color:var(--ink)}.end{text-align:center;padding:22px 0 9px}.end h2{font-size:1.65rem}.big-score{font-size:clamp(3rem,10vw,5rem);font-weight:850;color:var(--blue);line-height:1.2;margin:16px 0}.end .actions{justify-content:center}.end p{color:var(--muted)}footer{text-align:center;font-size:.8rem;color:var(--muted);padding:17px 0}[hidden]{display:none!important}@media(max-width:620px){main{padding:16px 10px 28px}.panel{padding:16px 10px;border-radius:17px}.levels{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.level{padding:9px 7px}.level[aria-pressed=true]{padding:8px 6px}.level strong{font-size:.85rem}.level small{font-size:.72rem}.levels-title{padding:0 3px}.axis{margin-left:3px;margin-right:3px}.actions{gap:7px}.primary,.secondary{padding:9px 12px}.stats{font-size:.89rem}.top{padding:0 3px}.feedback{min-height:84px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}} 
+</style>
+</head>
+<body><main>
+<header class="top"><div class="logo" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 36 36" fill="none"><path d="M4 23H32M6 17V28M12 20V26M18 17V28M24 20V26M30 17V28" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><path d="m18 5-5 8h10z" fill="#ffdf80"/></svg></div><div><p class="eyebrow">Mathématiques · CE2</p><h1>Mission graduations</h1></div></header>
+<section class="panel" aria-labelledby="levels-title"><div class="levels-title"><h2 id="levels-title">Choisis ton niveau</h2><span class="small">10 questions par niveau</span></div><div class="levels" id="levels"></div></section>
+<section class="panel game" aria-label="Jeu de placement">
+<div id="play"><div class="stats"><span id="questionCount">Question 1 / 10</span><span class="score" id="score">Score : 0 / 10</span></div><div class="progress" role="progressbar" aria-label="Questions terminées" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="progress"><div id="bar" style="width:0%"></div></div>
+<div class="prompt"><p>Place le nombre suivant sur la droite graduée :</p><div class="target" id="target" aria-live="polite">7</div><div class="instruction" id="instruction">Clique sur le point qui correspond au nombre.</div></div>
+<div class="axis" id="axis" role="group" aria-label="Droite graduée" aria-describedby="instruction"></div>
+<div class="feedback" id="feedback" role="status" aria-live="polite"><strong>À toi de jouer !</strong><p>Observe les nombres déjà écrits sur la droite.</p></div>
+<div class="actions"><button class="secondary" id="hintBtn" type="button">💡 Un indice</button><button class="primary" id="nextBtn" type="button" disabled>Question suivante →</button></div><p class="hint" id="hintText" hidden></p>
+</div>
+<div id="end" class="end" hidden><p class="eyebrow" id="endLevel"></p><h2 id="endHeading" tabindex="-1">Niveau terminé !</h2><div class="big-score" id="endScore"></div><p id="endMessage"></p><p id="hintSummary" class="small" style="margin-top:6px"></p><div class="actions"><button class="secondary" type="button" id="replay">Rejouer ce niveau</button><button class="primary" type="button" id="advance">Niveau suivant →</button></div></div>
+</section><footer>Observe les graduations, repère l'écart, puis compte les intervalles.</footer>
+</main>
+<script>
+'use strict';
+const LEVELS=[
+ {name:'De 1 en 1',detail:'Nombres jusqu’à 30',steps:[1],max:30,startUnit:1,labels:[0,5,10]},
+ {name:'De 2 en 2',detail:'Nombres jusqu’à 100',steps:[2],max:100,startUnit:2,labels:[0,5,10]},
+ {name:'De 5 en 5',detail:'Nombres jusqu’à 200',steps:[5],max:200,startUnit:5,labels:[0,5,10]},
+ {name:'De 10 en 10',detail:'Nombres jusqu’à 1 000',steps:[10],max:1000,startUnit:10,labels:[0,5,10]},
+ {name:'De 100 en 100',detail:'Nombres jusqu’à 10 000',steps:[100],max:10000,startUnit:100,labels:[0,5,10]},
+ {name:'Échelles mystères',detail:'De 10, 25, 50 ou 100 en 100*',steps:[10,25,50,100],max:10000,labels:[0,10]}
+];
+LEVELS[5].detail='Pas de 10, 25, 50 ou 100';
+const TOTAL=10, INTERVALS=10;
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('fr-FR');
+const rand=n=>Math.floor(Math.random()*n);
+function shuffled(arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=rand(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
+let levelIndex=0,questions=[],index=0,score=0,hints=0,answered=false,hintUsed=false;
+function makeQuestions(l){
+ const targets=Array.from({length:INTERVALS-1},(_,i)=>i+1).filter(i=>!l.labels.includes(i));
+ let positions=[],stepBag=[],seen=new Set(),out=[];
+ for(let k=0;k<TOTAL;k++){
+  if(!positions.length)positions=shuffled(targets);
+  if(!stepBag.length)stepBag=shuffled(l.steps);
+  const pos=positions.pop(),step=stepBag.pop(),unit=l.startUnit||step;
+  const maxStart=Math.floor((l.max-INTERVALS*step)/unit);
+  let start,key,attempt=0;
+  do{start=rand(maxStart+1)*unit;key=[start,step,pos].join(':');attempt++;}while(seen.has(key)&&attempt<100);
+  seen.add(key);out.push({start,step,pos,target:start+step*pos,labels:l.labels.slice()});
+ }
+ return out;
+}
+function renderLevels(){
+ $('levels').replaceChildren();
+ LEVELS.forEach((l,i)=>{const b=document.createElement('button');b.type='button';b.className='level';b.setAttribute('aria-pressed',String(i===levelIndex));b.innerHTML=`<span class="num">${i+1}</span><span><strong>${l.name}</strong><small>${l.detail}</small></span>`;b.addEventListener('click',()=>startLevel(i));$('levels').append(b);});
+}
+function startLevel(i){levelIndex=i;questions=makeQuestions(LEVELS[i]);index=0;score=0;hints=0;answered=false;renderLevels();$('play').hidden=false;$('end').hidden=true;renderQuestion();}
+function renderQuestion(){
+ const q=questions[index];answered=false;hintUsed=false;
+ $('questionCount').textContent=`Question ${index+1} / ${TOTAL}`;$('score').textContent=`Score : ${score} / ${TOTAL}`;
+ setProgress(index);$('target').textContent=fmt(q.target);
+ $('axis').style.setProperty('--count',INTERVALS+1);$('axis').replaceChildren();
+ for(let i=0;i<=INTERVALS;i++){
+  const b=document.createElement('button');b.type='button';b.className='tick';b.dataset.pos=i;
+  const major=q.labels.includes(i);if(major)b.classList.add('major');
+  b.setAttribute('aria-label',`Graduation ${i+1} sur ${INTERVALS+1}${major?' : '+fmt(q.start+i*q.step):''}`);
+  const dot=document.createElement('span');dot.className='dot';dot.setAttribute('aria-hidden','true');b.append(dot);
+  const label=document.createElement('span');label.className='tick-label';label.setAttribute('aria-hidden','true');if(major)label.textContent=fmt(q.start+i*q.step);b.append(label);
+  b.addEventListener('click',()=>choose(i));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const p=i+(e.key==='ArrowRight'?1:-1);if(p>=0&&p<=INTERVALS)$('axis').children[p].focus();}});$('axis').append(b);
+ }
+ $('feedback').className='feedback';$('feedback').innerHTML='<strong>À toi de jouer !</strong><p>Observe les nombres déjà écrits sur la droite.</p>';
+ $('hintBtn').disabled=false;$('hintText').hidden=true;$('nextBtn').disabled=true;$('nextBtn').textContent=index===TOTAL-1?'Voir mon résultat →':'Question suivante →';
+}
+function setProgress(n){$('progress').setAttribute('aria-valuenow',n);$('bar').style.width=`${100*n/TOTAL}%`;}
+function showHint(){if(answered||hintUsed)return;const q=questions[index];hintUsed=true;hints++;$('hintBtn').disabled=true;$('hintText').hidden=false;
+ const a=q.labels[0],b=q.labels[1],left=q.start+a*q.step,right=q.start+b*q.step;
+ $('hintText').textContent=`Entre ${fmt(left)} et ${fmt(right)}, il y a ${b-a} intervalles égaux. Chaque intervalle vaut ${fmt(q.step)}. Pars de ${fmt(q.start)} et compte de ${fmt(q.step)} en ${fmt(q.step)}.`;
+}
+function choose(pos){if(answered)return;answered=true;const q=questions[index],correct=pos===q.pos;
+ if(correct)score++;
+ $('score').textContent=`Score : ${score} / ${TOTAL}`;setProgress(index+1);
+ [...$('axis').children].forEach((b,i)=>{b.disabled=true;if(i===q.pos||i===pos){b.classList.add(i===q.pos?'correct':'wrong');if(!q.labels.includes(i))b.classList.add('revealed');b.querySelector('.tick-label').textContent=fmt(q.start+i*q.step);}});
+ const fb=$('feedback');fb.className='feedback '+(correct?'good':'bad');fb.replaceChildren();
+ const title=document.createElement('strong');title.textContent=correct?'✓ Bravo, bonne réponse !':`Ce n’est pas tout à fait ça : tu as placé ${fmt(q.start+pos*q.step)}.`;
+ const p=document.createElement('p');p.textContent=`Chaque intervalle vaut ${fmt(q.step)}. Depuis ${fmt(q.start)}, avance de ${q.pos} intervalle${q.pos>1?'s':''} : ${fmt(q.start)} + ${fmt(q.pos*q.step)} = ${fmt(q.target)}. Le point vert indique la bonne réponse.`;fb.append(title,p);
+ $('hintBtn').disabled=true;$('nextBtn').disabled=false;
+}
+function next(){if(!answered)return;if(index===TOTAL-1){finish();return;}index++;renderQuestion();$('axis').children[0].focus();}
+function finish(){ $('play').hidden=true;$('end').hidden=false;$('endLevel').textContent=`Niveau ${levelIndex+1} · ${LEVELS[levelIndex].name}`;$('endScore').textContent=`${score} / ${TOTAL}`;$('endMessage').textContent=score===10?'Excellent, toutes tes réponses sont justes !':score>=8?'Très bien ! Tu peux passer au niveau suivant.':score>=5?'Tu progresses ! Entraîne-toi encore pour être plus à l’aise.':'Continue à t’entraîner : repère d’abord la valeur d’un intervalle.';$('hintSummary').textContent=hints?`${hints} indice${hints>1?'s':''} utilisé${hints>1?'s':''}.`:'Aucun indice utilisé.';$('advance').hidden=levelIndex===LEVELS.length-1;$('endHeading').focus();}
+$('hintBtn').addEventListener('click',showHint);$('nextBtn').addEventListener('click',next);$('replay').addEventListener('click',()=>startLevel(levelIndex));$('advance').addEventListener('click',()=>startLevel(Math.min(levelIndex+1,LEVELS.length-1)));startLevel(0);
+</script></body></html>
